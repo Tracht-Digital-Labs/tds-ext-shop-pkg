@@ -34,6 +34,8 @@ The suites target failures with no other symptom.
 | `php/tests/PriceFreshnessTest.php` | 24-hour rule incl. the inclusive boundary; a never-checked quote is unusable; `0` survives as a real price (`if (!$cents)` would drop it) |
 | `php/tests/ShopModuleTest.php` | RBAC (401 vs 403 distinct), fail-soft public reads, the label surviving the degraded path. Its PDO stub **always throws**; "passes the gate" asserts the DB exception |
 | `php/tests/ShopMigrationsTest.php` | File ↔ class, prefix, band, unsigned integer FKs, without a DB |
+| `php/tests/ShortLinkTest.php` | Accepted slugs and targets (no Amazon), click count. The count needs `TDS_TEST_DB_DSN` |
+| `islands/ShortLinks.test.tsx` | Create, fixed slug while editing, delete asks first |
 | `php/tests/ShopApiDocsTest.php` | Documented = mounted routes |
 | `php/tests/CheckoutTest.php`, `WithdrawalTest.php`, `ShippingTest.php`, `PaymentTest.php` | Basket resolution, conditional consent, shipping tax split, provider behaviour |
 | `php/tests/OrderInvoiceBuilderTest.php`, `OrderInvoicingTest.php` | Lexware invoice payload and failure handling |

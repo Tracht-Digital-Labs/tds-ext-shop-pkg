@@ -8,6 +8,11 @@ import ProductList from "../islands/ProductList.tsx";
 <section class="tds-page">
   <div class="tds-page__head">
     <h1 class="tds-page__title">TDShop</h1>
+    <nav class="tds-toolbar" aria-label="Bereiche des Shops">
+      <a class="btn btn-ghost" href="/shop/platzierungen">Platzierungen</a>
+      <a class="btn btn-ghost" href="/shop/links">Affiliate-Links</a>
+      <a class="btn btn-ghost" href="/shop/bestellungen">Bestellungen</a>
+    </nav>
   </div>
   <ProductList client:load />
   {/* Below the catalogue it names: idle rather than load, because nobody opens

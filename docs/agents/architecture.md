@@ -4,8 +4,8 @@
 
 | Area | Routes | Access |
 |---|---|---|
-| Public catalogue | `GET /content/shop`, `/content/shop/categories`, `/content/shop/{slug}`, `/content/shop/placement/{key}`, `/content/shop/offer/{id}/target` | site key |
-| Panel catalogue | `/shop/products…`, `/shop/products/{id}/offers`, `/shop/categories…`, `/shop/placements…`, `/shop/affiliate/lookup`, `/shop/clicks`, `/shop/summary` | `shop:read` / `shop:write` |
+| Public catalogue | `GET /content/shop`, `/content/shop/categories`, `/content/shop/{slug}`, `/content/shop/placement/{key}`, `/content/shop/offer/{id}/target`, `/content/shop/link/{slug}/target` | site key |
+| Panel catalogue | `/shop/products…`, `/shop/products/{id}/offers`, `/shop/categories…`, `/shop/placements…`, `/shop/affiliate/lookup`, `/shop/links…`, `/shop/clicks`, `/shop/summary` | `shop:read` / `shop:write` |
 | Sync | `/shop/sync/status`, `POST /shop/sync/enqueue` | `shop:sync` |
 | Sync ping | `POST /shop/sync/tick` | token |
 | Checkout | `GET /shop/payment-methods`, `POST /shop/quote`, `POST /shop/checkout`, `GET /shop/order/{token}` | public (guest checkout) |
@@ -53,6 +53,18 @@ Only `published` (a product with its own written assessment) goes into the sitem
 `<meta robots index>`. `stub` and `none` render but stay out of the index. This stops a bulk
 import of hundreds of ASINs from turning the domain into a thin-affiliate site. It is a separate
 axis from `status`.
+
+## Short links (`shop_short_link`)
+
+Partner links without a product, at `/go/<slug>` on the shop's domain (`Http\ShortLinkRoutes`,
+`islands/ShortLinks.tsx`, page `/shop/links`). They share the redirect, the daily click total and
+the `noindex` of `/go/{id}`; blog-cms offers them in its editor through `GET /shop/links`.
+
+- A slug never consists of digits alone, because those are offer ids, and never changes after
+  creation, because articles carry it.
+- **Amazon targets are refused.** The partner programme forbids shortening a link so that it is
+  unclear it leads to Amazon. Amazon products belong in the catalogue, whose card names the merchant.
+- The blog marks every link to `/go/` as advertising and as `rel="sponsored"`.
 
 ## Site-key boundary
 

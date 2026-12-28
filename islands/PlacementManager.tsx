@@ -118,49 +118,51 @@ export default function PlacementManager() {
                 </span>
               </div>
 
-              <label>
-                Auswahl
-                <select className="field-boxed"
-                  value={placement.strategy}
-                  disabled={savingKey === placement.key}
-                  onChange={(e) =>
-                    void patch(placement, { strategy: e.target.value as Placement["strategy"] })
-                  }
-                >
-                  {(Object.keys(STRATEGY_LABEL) as Placement["strategy"][]).map((s) => (
-                    <option value={s} key={s}>
-                      {STRATEGY_LABEL[s]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label>
-                Anzahl
-                <input className="field-boxed"
-                  type="number"
-                  min={1}
-                  max={12}
-                  defaultValue={placement.max_items}
-                  disabled={savingKey === placement.key}
-                  onBlur={(e) => {
-                    const next = Number(e.target.value);
-                    if (next !== placement.max_items) {
-                      void patch(placement, { max_items: next });
+              <div className="tds-toolbar">
+                <label>
+                  Auswahl
+                  <select className="field-boxed"
+                    value={placement.strategy}
+                    disabled={savingKey === placement.key}
+                    onChange={(e) =>
+                      void patch(placement, { strategy: e.target.value as Placement["strategy"] })
                     }
-                  }}
-                />
-              </label>
+                  >
+                    {(Object.keys(STRATEGY_LABEL) as Placement["strategy"][]).map((s) => (
+                      <option value={s} key={s}>
+                        {STRATEGY_LABEL[s]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-              <button
-                type="button"
-                className="btn btn-ghost"
-                disabled={savingKey === placement.key}
-                aria-busy={savingKey === placement.key}
-                onClick={() => void patch(placement, { active: placement.active ? 0 : 1 })}
-              >
-                {placement.active ? "Ausschalten" : "Einschalten"}
-              </button>
+                <label>
+                  Anzahl
+                  <input className="field-boxed"
+                    type="number"
+                    min={1}
+                    max={12}
+                    defaultValue={placement.max_items}
+                    disabled={savingKey === placement.key}
+                    onBlur={(e) => {
+                      const next = Number(e.target.value);
+                      if (next !== placement.max_items) {
+                        void patch(placement, { max_items: next });
+                      }
+                    }}
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  disabled={savingKey === placement.key}
+                  aria-busy={savingKey === placement.key}
+                  onClick={() => void patch(placement, { active: placement.active ? 0 : 1 })}
+                >
+                  {placement.active ? "Ausschalten" : "Einschalten"}
+                </button>
+              </div>
             </li>
           ))}
         </ul>

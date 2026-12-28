@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { apiFetch, sendJson } from "@tracht-digital-labs/tds-shared/api";
+import { PageStats, usePageStats, type StatsPage } from "@tracht-digital-labs/tds-shared/admin";
 import { Alert, ConfirmDialog, Spinner } from "@tracht-digital-labs/tds-shared/components";
 import { Presence } from "@tracht-digital-labs/tds-shared/motion/react";
 import { resolveChipVariant } from "@tracht-digital-labs/tds-shared/design";
@@ -91,6 +92,17 @@ const EMPTY_FORM = {
 
 const TITLE_MAX = 65;
 
+/** Where the products are read; the statistics know their pages by this address. */
+const SHOP_ORIGIN = "https://shop.tracht-digital.de";
+
+function publicPages(product: Product): StatsPage[] {
+  if (product.status !== "published") return [];
+  return (["de", "en"] as Lang[]).flatMap((lang) => {
+    const slug = product.translations[lang]?.slug;
+    return slug ? [{ path: `${lang === "en" ? "/en/product" : "/produkt"}/${slug}`, label: lang.toUpperCase() }] : [];
+  });
+}
+
 /**
  * The TDShop catalogue screen.
  *
@@ -111,6 +123,7 @@ const TITLE_MAX = 65;
 export default function ProductList() {
   const [products, setProducts] = useState<Product[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const stats = usePageStats(products ? SHOP_ORIGIN : null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [editingId, setEditingId] = useState<number | null>(null);
   // The editor is closed by default: with a prepared catalogue the usual task
@@ -634,7 +647,10 @@ export default function ProductList() {
                       />
                     ) : null}
                   </td>
-                  <td>{title}</td>
+                  <td>
+                    {title}
+                    <PageStats stats={stats} pages={publicPages(product)} name={title} />
+                  </td>
                   <td>{product.category}</td>
                   <td>
                     {/* Never interpolate a chip variant — an unknown value

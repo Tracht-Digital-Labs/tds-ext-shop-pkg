@@ -93,6 +93,11 @@ export default defineExtension({
       permission: "shop:write",
     },
     {
+      pattern: "/shop/links",
+      entrypoint: "@tracht-digital-labs/tds-ext-shop/pages/Links.astro",
+      permission: "shop:read",
+    },
+    {
       pattern: "/shop/bestellungen",
       entrypoint: "@tracht-digital-labs/tds-ext-shop/pages/Orders.astro",
       permission: "shop:orders",

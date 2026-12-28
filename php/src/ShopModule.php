@@ -13,7 +13,9 @@ use Tds\Ext\Shop\Domain\ClickRepository;
 use Tds\Ext\Shop\Domain\OrderRepository;
 use Tds\Ext\Shop\Domain\PlacementRepository;
 use Tds\Ext\Shop\Domain\ProductRepository;
+use Tds\Ext\Shop\Domain\ShortLinkRepository;
 use Tds\Ext\Shop\Domain\SyncQueueRepository;
+use Tds\Ext\Shop\Http\ShortLinkRoutes;
 use Tds\Ext\Shop\Payment\PaymentEvent;
 use Tds\Ext\Shop\Payment\PaymentFailed;
 use Tds\Ext\Shop\Payment\PaymentNotConfigured;
@@ -213,6 +215,7 @@ final class ShopModule extends AbstractModule implements ApiDocSource, SiteKeyPr
                 : new ProductRepository($c->get(PDO::class), $base);
         });
         $c?->set(PlacementRepository::class, static fn ($c) => new PlacementRepository($c->get(PDO::class)));
+        $c?->set(ShortLinkRepository::class, static fn ($c) => new ShortLinkRepository($c->get(PDO::class)));
         $c?->set(ClickRepository::class, static fn ($c) => new ClickRepository($c->get(PDO::class)));
         $c?->set(CategoryRepository::class, static fn ($c) => new CategoryRepository($c->get(PDO::class)));
         $c?->set(SyncQueueRepository::class, static fn ($c) => new SyncQueueRepository($c->get(PDO::class)));
@@ -305,6 +308,7 @@ final class ShopModule extends AbstractModule implements ApiDocSource, SiteKeyPr
 
         $this->registerPublic($app, $c);
         $this->registerAdmin($app, $c);
+        ShortLinkRoutes::register($app, $c, self::shopBaseUrl());
         $this->registerSync($app, $c);
         $this->registerCheckout($app, $c);
     }
